@@ -1,0 +1,74 @@
+[
+  {
+    "name": "safe_normal_transaction",
+    "payload": {},
+    "expected": {
+      "decision": "APPROVE",
+      "classification": "Safe Transaction"
+    }
+  },
+  {
+    "name": "high_amount_review",
+    "payload": {
+      "amount": 12000
+    },
+    "expected": {
+      "decision": "REVIEW",
+      "classification": "Fraud Detection"
+    }
+  },
+  {
+    "name": "foreign_location_compliance_review",
+    "payload": {
+      "location": "Germany",
+      "current_country": "Germany"
+    },
+    "expected": {
+      "decision": "REVIEW",
+      "classification": "Compliance Alert"
+    }
+  },
+  {
+    "name": "crypto_merchant_compliance_review",
+    "payload": {
+      "merchant": "crypto exchange",
+      "merchant_category": "crypto"
+    },
+    "expected": {
+      "decision": "REVIEW",
+      "classification": "Compliance Alert"
+    }
+  },
+  {
+    "name": "combined_high_risk_block",
+    "payload": {
+      "amount": 12000,
+      "merchant": "crypto exchange",
+      "merchant_category": "crypto",
+      "device_id": "vpn-device-{case}-{suffix}",
+      "location": "Russia",
+      "current_country": "Russia"
+    },
+    "expected": {
+      "decision": "BLOCK",
+      "classification": "Compliance Alert"
+    }
+  },
+  {
+    "name": "pii_masking_transaction",
+    "payload": {
+      "amount": 100,
+      "merchant": "retail",
+      "merchant_category": "retail",
+      "card_number": "5555555555554444",
+      "account_number": "9876543210"
+    },
+    "expected": {
+      "decision": "REVIEW",
+      "classification": "Governance / Policy Risk",
+      "masked_fields": ["card_number", "account_number"],
+      "masked_card": "XXXX-XXXX-XXXX-5140",
+      "raw_values_absent": ["5555555555554444", "9876543210"]
+    }
+  }
+]

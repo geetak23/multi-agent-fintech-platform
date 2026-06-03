@@ -1,0 +1,33 @@
+[
+  {
+    "name": "safe_transaction_explanation",
+    "payload": {},
+    "expected": {
+      "decision": "APPROVE",
+      "classification": "Safe Transaction",
+      "summary_contains": "No material",
+      "engine_status": {
+        "governance_policy_risk": "clear"
+      }
+    }
+  },
+  {
+    "name": "high_risk_explanation_contains_evidence_and_citations",
+    "payload": {
+      "amount": 12000,
+      "merchant": "crypto exchange",
+      "merchant_category": "crypto",
+      "device_id": "vpn-device-{case}-{suffix}",
+      "location": "Russia",
+      "current_country": "Russia"
+    },
+    "expected": {
+      "decision": "BLOCK",
+      "classification": "Compliance Alert",
+      "requires_reasoning_chain": true,
+      "requires_citations": true,
+      "required_reasons": ["High transaction amount"],
+      "required_citations": ["OFAC Compliance Guidance"]
+    }
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "version": "compliance-rules-v1.0.0",
+  "review_threshold": 0.75,
+  "baseline_risk": 0.10,
+  "rules": {
+    "AML-102": {
+      "name": "Structuring Detection",
+      "citation": "Bank Secrecy Act Section 5318",
+      "current_amount_threshold": 9000,
+      "recent_total_threshold": 20000,
+      "confidence": 0.92
+    },
+    "AML-201": {
+      "name": "Rapid Velocity Transactions",
+      "citation": "USA PATRIOT Act Section 352",
+      "recent_transaction_count": 5,
+      "confidence": 0.85
+    },
+    "KYC-301": {
+      "name": "Geolocation Mismatch",
+      "citation": "FinCEN Customer Due Diligence Rule",
+      "confidence": 0.78
+    },
+    "FRAUD-401": {
+      "name": "High Risk Merchant",
+      "citation": "OFAC Compliance Guidance",
+      "high_risk_categories": ["crypto", "gambling", "offshore", "dark_web"],
+      "confidence": 0.88
+    },
+    "AML-555": {
+      "name": "Layering Pattern Detection",
+      "citation": "FATF Recommendation 10",
+      "unique_merchant_threshold": 4,
+      "confidence": 0.95
+    }
+  }
+}

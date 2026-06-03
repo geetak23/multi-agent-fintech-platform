@@ -1,0 +1,24 @@
+{
+  "version": "risk-rules-v1.0.0",
+  "fraud": {
+    "high_amount_threshold": 5000,
+    "high_amount_score": 50,
+    "foreign_location_score": 25,
+    "vpn_device_score": 20,
+    "velocity_transaction_count": 3,
+    "velocity_score": 15,
+    "device_reuse_score": 10,
+    "high_risk_merchant_terms": ["crypto", "gift", "wire", "offshore"],
+    "high_risk_merchant_score": 10,
+    "vector_match_score": 20,
+    "review_threshold": 50,
+    "escalate_threshold": 80
+  },
+  "orchestrator": {
+    "fraud_weight": 0.6,
+    "compliance_weight": 0.4,
+    "qa_escalation_score": 15,
+    "review_threshold": 50,
+    "block_threshold": 80
+  }
+}
