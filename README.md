@@ -106,7 +106,43 @@ tests/              Regression tests for core controls
 ui_app/             Streamlit dashboard
 ```
 
-How to Demo
+Quick Start
+-----------
+
+```powershell
+python -m venv venv
+.\venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+```
+
+Start the API:
+
+```powershell
+uvicorn backend.api:app --reload
+```
+
+Start the dashboard in a second terminal:
+
+```powershell
+streamlit run ui_app/main_streamlit_app.py
+```
+
+Optional local services:
+
+```powershell
+docker compose -f docker/docker-compose.yml up -d
+```
+
+Tests
+-----
+
+Existing regression tests can be run without installing the optional dev test stack:
+
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests
+```
+Demo Guide
 -----------
 
 1. Start the backend:
@@ -121,7 +157,7 @@ uvicorn backend.api:app --reload
 streamlit run ui_app/main_streamlit_app.py
 ```
 
-3. Open the dashboard at `http://localhost:8501`.
+3. Open the dashboard at `http://localhost:850X`.
 
 4. Try a safe transaction:
 
@@ -159,43 +195,6 @@ Account Number: 9876543210
 ```
 
 Expected result: raw values are not echoed; the response shows tokenized values and a masked card format such as `XXXX-XXXX-XXXX-5140`.
-
-Quick Start
------------
-
-```powershell
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-Start the API:
-
-```powershell
-uvicorn backend.api:app --reload
-```
-
-Start the dashboard in a second terminal:
-
-```powershell
-streamlit run ui_app/main_streamlit_app.py
-```
-
-Optional local services:
-
-```powershell
-docker compose -f docker/docker-compose.yml up -d
-```
-
-Tests
------
-
-Existing regression tests can be run without installing the optional dev test stack:
-
-```powershell
-.\venv\Scripts\python.exe -m unittest discover -s tests
-```
 
 AI-Driven Test Suite
 --------------------
